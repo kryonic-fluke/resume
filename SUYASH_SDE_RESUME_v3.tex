@@ -76,7 +76,7 @@
 \section{Summary}
 \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-    Software Engineer focused on backend systems, distributed caching, and agentic AI workflows. Experienced in building high-throughput API gateways and stateful RAG microservices using \textbf{Go}, \textbf{Python}, \textbf{PostgreSQL (pgvector)}, and \textbf{Redis}, with a strong focus on rate limiting, vector indexing, and Prometheus observability.
+    Software Engineer focused on backend systems, distributed caching, and agentic AI workflows. Experienced in building high-throughput API gateways and stateful RAG microservices using \textbf{Go}, \textbf{Python}, \textbf{PostgreSQL (pgvector)}, and \textbf{Redis}, with a strong focus on rate limiting, vector indexing, and hybrid retrieval.
     }}
 \end{itemize}
 
@@ -88,28 +88,28 @@
       {\textbf{Aegis -- LLM Gateway \& Semantic Caching Proxy} $|$ \emph{Go (Chi), Redis, pgvector, Docker, k6}}
       {\ulink{https://github.com/kryonic-fluke/Aegis}{GitHub}}
       \resumeItemListStart
-        \resumeItem{Engineered a \textbf{2-tier} caching gateway in \textbf{Go (Chi)} combining canonical \textbf{SHA-256} exact matching (\textbf{Redis}) with \textbf{768-dim HNSW} cosine search (\textbf{PostgreSQL pgvector}) to bypass redundant upstream LLM calls.}
-        \resumeItem{Implemented an atomic distributed token-bucket rate limiter via \textbf{Redis Lua scripts} (\texttt{EVALSHA}) for single-round-trip token deduction, eliminating goroutine race conditions with deterministic \textbf{HTTP 429} enforcement.}
-        \resumeItem{Designed a semantic prompt router classifying queries across \textbf{3 model tiers} (\emph{Fast/Balanced/Deep}) via in-memory cosine similarity, paired with automated retry and reroute failover on upstream \textbf{HTTP 429/5xx} errors.}
-        \resumeItem{Containerized a \textbf{4-service Docker Compose} stack with Prometheus metrics; ran local \textbf{k6} load tests across \textbf{100 concurrent VUs}, profiling \textbf{1.01 ms} local \textbf{pgvector} scans and isolating \textbf{99.8\%} of cache-miss latency to external embedding API round trips.}
+        \resumeItem{Engineered a \textbf{2-tier caching gateway} in \textbf{Go (Chi)} combining canonical \textbf{SHA-256} exact matching (\textbf{Redis}) with \textbf{768-dim HNSW} cosine search (\textbf{PostgreSQL pgvector}) to bypass redundant upstream LLM calls.}
+        \resumeItem{Implemented an atomic distributed token-bucket rate limiter via \textbf{Redis Lua scripts} (\textbf{EVALSHA}) for single-round-trip token deduction, eliminating concurrent race conditions with deterministic \textbf{HTTP 429} enforcement.}
+        \resumeItem{Designed a hybrid prompt router classifying queries across \textbf{3 model tiers} (\emph{Fast/Balanced/Deep}) via in-memory cosine similarity and heuristics, paired with automatic \textbf{secondary-model failover} on upstream \textbf{HTTP 429/5xx} and timeout errors.}
+        \resumeItem{Containerized a \textbf{4-service Docker Compose} stack with \textbf{Prometheus} metrics; ran local \textbf{k6} load tests across \textbf{100 concurrent VUs}, profiling \textbf{1.01 ms} local \textbf{pgvector} scans and isolating \textbf{99.8\%} of cache-miss latency to external embedding API round trips.}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\textbf{CRAG -- Corrective RAG Service} $|$ \emph{Python, FastAPI, LangGraph, ChromaDB, BM25, Pydantic}}
       {\ulink{https://github.com/kryonic-fluke/CRAG}{GitHub}}
       \resumeItemListStart
-        \resumeItem{Built a stateful \textbf{Corrective RAG} pipeline in \textbf{LangGraph} orchestrating \textbf{4 graph nodes} (retrieval, relevance grading, query rewrite, and \textbf{Tavily} web fallback) with bounded self-correction loops to eliminate cyclic hallucinations.}
-        \resumeItem{Engineered a \textbf{Hybrid Retrieval} engine fusing dense vectors (\textbf{ChromaDB}) with sparse lexical search (\textbf{BM25Okapi}) via \textbf{Reciprocal Rank Fusion (RRF)}, improving recall on exact numerical clauses and domain terms.}
-        \resumeItem{Exposed the pipeline via an asynchronous \textbf{FastAPI} microservice delivering real-time \textbf{Server-Sent Events (SSE)} token streaming and strict \textbf{Pydantic v2} request/response contract validation.}
+        \resumeItem{Built a stateful \textbf{Corrective RAG} pipeline in \textbf{LangGraph} across \textbf{6 graph nodes} (retrieval, batched relevance grading, query rewrite, \textbf{Tavily} web fallback, generation, and groundedness verification) with bounded self-correction loops and doc-scoped routing.}
+        \resumeItem{Engineered a \textbf{Hybrid Retrieval} engine fusing dense vectors (\textbf{ChromaDB}) with sparse lexical search (\textbf{BM25Okapi}) via \textbf{Reciprocal Rank Fusion (RRF)} and deterministic \textbf{SHA-256} chunk IDs, improving keyword recall while preventing cross-restart index duplication.}
+        \resumeItem{Exposed the pipeline via an asynchronous \textbf{FastAPI} microservice supporting multi-format document ingestion, thread-bridged \textbf{Server-Sent Events (SSE)} for live stage updates and verified answers, and strict \textbf{Pydantic v2} request/response validation.}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\textbf{Synapse -- Real-Time Collaborative Canvas} $|$ \emph{React, TypeScript, Node.js, MongoDB, Firestore}}
       {\ulink{https://synapse-workspace.netlify.app/}{Live} $|$ \ulink{https://github.com/kryonic-fluke/Synapse}{GitHub}}
       \resumeItemListStart
-        \resumeItem{Built a real-time collaborative canvas using \textbf{React (TypeScript)} and \textbf{Firestore} snapshot listeners, resolving concurrent graph edits via server-timestamp \textbf{last-write-wins (LWW)} and optimistic UI updates.}
-        \resumeItem{Architected a \textbf{2-database} persistence layer decoupling durable schemas in \textbf{MongoDB} from ephemeral canvas state in \textbf{Firestore}, isolating live collaborative traffic and minimizing document writes.}
-        \resumeItem{Implemented RBAC workspace sharing using tokenized invite links with post-auth approval gates; integrated \textbf{Gemini API} with structured JSON schemas to generate automated project risk summaries.}
+        \resumeItem{Built a real-time collaborative canvas using \textbf{React (TypeScript)} and \textbf{Firestore} snapshot listeners with optimistic UI, throttled drag writes, field-level partial merges (\textbf{LWW}), and active-editor presence locks.}
+        \resumeItem{Architected a \textbf{2-database} persistence layer decoupling \textbf{RBAC} and metadata (\textbf{MongoDB}) from live canvas state (\textbf{Firestore}), syncing collaborator permissions via \textbf{Firebase Admin SDK} so Security Rules enforce direct client access with cascading deletes.}
+        \resumeItem{Implemented \textbf{RBAC} workspace sharing via expiring tokenized invite links with owner approval gates and live notifications; integrated a rate-limited, \textbf{Zod}-validated \textbf{Gemini API} proxy for batched structured JSON analysis.}
       \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -118,12 +118,12 @@
 \section{Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages:} Go, Python, TypeScript, JavaScript, Java, C++, SQL \\[2pt]
+     \textbf{Languages:} Go, Python, TypeScript, JavaScript, Java, SQL \\[2pt]
      \textbf{Core Concepts:} Data Structures \& Algorithms, OOP, Operating Systems, Computer Networks, DBMS \\[2pt]
      \textbf{Backend \& AI:} Go (Chi), FastAPI, Node.js, Express.js, LangGraph, LangChain, REST APIs, SSE Streaming \\[2pt]
      \textbf{Frontend:} React.js, Tailwind CSS, Vite, Component Architecture \\[2pt]
      \textbf{Databases \& Storage:} PostgreSQL (pgvector), Redis (Lua Scripting), MongoDB, ChromaDB, Firestore, Supabase \\[2pt]
-     \textbf{DevOps \& Observability:} Docker, Docker Compose, Prometheus, Grafana, k6, Git, GitHub Actions, Linux
+     \textbf{DevOps \& Observability:} Docker, Docker Compose, Prometheus, k6, Git, GitHub Actions, Linux
     }}
 \end{itemize}
 
